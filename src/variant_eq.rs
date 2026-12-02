@@ -85,6 +85,7 @@ pub fn variant_eq(variant_a: &Variant, variant_b: &Variant) -> bool {
         (Variant::Int64(a), Variant::Int64(b)) => a == b,
         (Variant::MaterialColors(a), Variant::MaterialColors(b)) => a.encode() == b.encode(),
         (Variant::NetAssetRef(a), Variant::NetAssetRef(b)) => a == b,
+        (Variant::AssetContentMap(a), Variant::AssetContentMap(b)) => a == b,
         (Variant::NumberRange(a), Variant::NumberRange(b)) => {
             approx_eq!(f32, a.max, b.max) && approx_eq!(f32, a.min, b.min)
         }

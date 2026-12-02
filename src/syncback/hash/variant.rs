@@ -106,6 +106,19 @@ pub fn hash_variant(hasher: &mut Hasher, value: &Variant) {
         Variant::Int32(n) => n_hash!(hasher, n),
         Variant::Int64(n) => n_hash!(hasher, n),
         Variant::MaterialColors(n) => hash!(hasher, n.encode().as_slice()),
+        Variant::AssetContentMap(map) => {
+            match map.bundle_asset_id() {
+                Some(id) => {
+                    hash!(hasher, &[0x01]);
+                    n_hash!(hasher, id);
+                }
+                None => hash!(hasher, &[0x00]),
+            }
+            for (key, data) in map.iter() {
+                hash!(hasher, key.as_bytes());
+                hash!(hasher, AsRef::<[u8]>::as_ref(data));
+            }
+        }
         Variant::NetAssetRef(net_asset) => hash!(hasher, net_asset.hash().as_bytes()),
         Variant::NumberRange(nr) => n_hash!(hasher, round!(nr.max), round!(nr.min)),
         Variant::NumberSequence(seq) => {
