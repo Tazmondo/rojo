@@ -1,0 +1,21 @@
+name: terrainfix linux build
+on:
+  push:
+    branches: [expanded-terrain]
+    paths: [".github/workflows/terrainfix-linux.yml"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --locked
+      - run: |
+          cd target/release && zip ../../rojo-7.7.1+terrainfix-linux-x86_64.zip rojo
+      - run: gh release upload "v7.7.1+terrainfix" rojo-7.7.1+terrainfix-linux-x86_64.zip --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
